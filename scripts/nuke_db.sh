@@ -61,13 +61,15 @@ echo -e "${GREEN}✨ Total destruction complete. System is clean.${NC}\n"
 printf "${YELLOW}Would you like to rebuild everything from scratch? (y/N): ${NC}"
 read -r REBUILD
 
-if [[ "$REBUILD" =~ ^[OoYy]$ ]]; then
-    # On appelle le script d'initialisation
-    if [ -f "./scripts/init_db.sh" ]; then
-        bash ./scripts/init_db.sh
-    else
-        echo -e "${RED}❌ init_db.sh not found!${NC}"
-    fi
-else
-    echo -e "System left empty."
-fi
+case "$REBUILD" in
+    [OoYy])
+        if [ -f "./scripts/init_db.sh" ]; then
+            bash ./scripts/init_db.sh
+        else
+            echo -e "${RED}❌ init_db.sh not found!${NC}"
+        fi
+        ;;
+    *)
+        echo -e "System left empty."
+        ;;
+esac

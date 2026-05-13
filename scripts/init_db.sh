@@ -25,6 +25,7 @@ if [ ! -f .env ]; then
     exit 1
 fi
 
+
 export $(grep -v '^#' .env | xargs)
 
 DB_SUPERUSER=${DB_SUPERUSER:-postgres}
@@ -113,9 +114,9 @@ execute_sql "database/migrations/config/02_add_permissions_roles_app.sql" \
 echo -e "\n${GREEN}🌱 Phase 5: Seed Data${NC}"
 printf "Insert seed data? (y/N) : "
 read -r reply
-if [[ $reply =~ ^[YyOo]$ ]]; then
-    execute_directory "database/seeders" "$DB_NAME" "$DB_SUPERUSER"
-fi
+case "$reply" in
+    [YyOo]) execute_directory "database/seeders" "$DB_NAME" "$DB_SUPERUSER" ;;
+esac
 
 # ============================================
 # Phase 6 — Views (APP USER)

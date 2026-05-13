@@ -13,8 +13,8 @@ const PROD_MODE = process.argv.includes('--prod');
 // Génération des secrets
 // ════════════════════════════════════════════
 const secrets = {
-  SESSION_SECRET: crypto.randomBytes(64).toString('hex'),
-  CSRF_SECRET: crypto.randomBytes(64).toString('hex'),
+  JWT_ACCESS_SECRET: crypto.randomBytes(64).toString('hex'),
+  JWT_REFRESH_SECRET: crypto.randomBytes(64).toString('hex'),
   DB_PASSWORD: crypto.randomBytes(24).toString('base64url'),
   DB_APP_PASSWORD: crypto.randomBytes(24).toString('base64url')
 };
