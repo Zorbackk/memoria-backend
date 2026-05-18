@@ -35,4 +35,5 @@ COMMENT ON COLUMN shares.access_config IS 'Configuration flexible du partage :
 }';
 
 -- Application du trigger
+DROP TRIGGER IF EXISTS set_timestamp_shares ON shares;
 CREATE TRIGGER set_timestamp_shares BEFORE UPDATE ON shares FOR EACH ROW EXECUTE PROCEDURE trigger_set_timestamp();
